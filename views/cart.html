@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Vegetables - Shopping Cart</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="logo">🥬 Fresh Vegetables</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">Cart<span class="cart-badge">0</span></a></li>
+                <li><a href="/login" class="auth-link">Login</a></li>
+                <li><a href="/register" class="auth-link">Register</a></li>
+                <li><a href="/logout" class="auth-link" style="display: none;">Logout</a></li>
+                <li><span class="user-greeting" style="display: none;"></span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h1 style="text-align: center; margin-bottom: 3rem; color: #333;">Your Shopping Cart</h1>
+                
+                <!-- Cart Items -->
+                <div id="cart-items">
+                    <!-- Cart items will be loaded dynamically -->
+                    <div class="cart-item">
+                        <div class="cart-item-image" style="display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #f5f5f5;">
+                            ⏳
+                        </div>
+                        <div class="cart-item-info" style="flex: 1;">
+                            <h3 class="cart-item-name">Loading cart...</h3>
+                            <div class="cart-item-price">Please wait</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Summary -->
+                <div id="cart-summary" class="cart-summary" style="display: none;">
+                    <!-- Summary will be loaded dynamically -->
+                </div>
+                
+                <!-- Continue Shopping -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/products" class="btn btn-secondary">Continue Shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Fresh Vegetables</h3>
+                    <p>Your trusted source for fresh, organic vegetables delivered with care.</p>
+                    <p>📧 info@freshvegetables.com</p>
+                    <p>📞 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/products">Products</a>
+                    <a href="/cart">Cart</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/help">Help Center</a>
+                    <a href="/returns">Returns</a>
+                    <a href="/shipping">Shipping Info</a>
+                    <a href="/track">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Fresh Vegetables. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

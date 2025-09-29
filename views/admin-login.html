@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Fresh Vegetables</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="admin-login-container" style="background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-width: 400px; width: 100%; margin: 2rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🔐</div>
+            <h1 style="color: #333; margin-bottom: 0.5rem;">Admin Panel</h1>
+            <p style="color: #666;">Fresh Vegetables Administration</p>
+        </div>
+        
+        <form id="admin-login-form">
+            <div class="form-group">
+                <label for="adminEmail" style="color: #333;">Email Address</label>
+                <input type="email" id="adminEmail" name="email" required placeholder="admin@freshvegetables.com" style="border: 2px solid #e0e0e0; transition: all 0.3s ease;">
+            </div>
+            
+            <div class="form-group">
+                <label for="adminPassword" style="color: #333;">Password</label>
+                <input type="password" id="adminPassword" name="password" required placeholder="Enter admin password" style="border: 2px solid #e0e0e0; transition: all 0.3s ease;">
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">
+                <span id="login-text">Login to Admin Panel</span>
+                <span id="login-spinner" class="loading" style="display: none;"></span>
+            </button>
+        </form>
+        
+        <div id="admin-alert" style="margin-top: 1rem; display: none;"></div>
+        
+        <!-- Demo Credentials -->
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px; text-align: center;">
+            <h3 style="color: #333; margin-bottom: 1rem;">Demo Admin Credentials</h3>
+            <div style="background: white; padding: 1rem; border-radius: 8px; font-family: monospace;">
+                <strong style="color: #667eea;">Email:</strong> admin@freshvegetables.com<br>
+                <strong style="color: #667eea;">Password:</strong> admin123
+            </div>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">Use these credentials to access the admin panel</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e0e0e0;">
+            <a href="/" style="color: #667eea; text-decoration: none; font-size: 0.9rem;">
+                ← Back to Website
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('admin-login-form');
+            const alertDiv = document.getElementById('admin-alert');
+            const loginText = document.getElementById('login-text');
+            const loginSpinner = document.getElementById('login-spinner');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                loginText.style.display = 'none';
+                loginSpinner.style.display = 'inline-block';
+                
+                const formData = new FormData(form);
+                const loginData = {
+                    email: formData.get('email'),
+                    password: formData.get('password')
+                };
+                
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(loginData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    console.log('Login response:', response.ok, result); // Debug log
+                    
+                    if (response.ok) {
+                        if (result.user && result.user.role === 'admin') {
+                            showAlert('Login successful! Redirecting...', 'success');
+                            setTimeout(() => {
+                                window.location.href = '/admin/dashboard';
+                            }, 1000);
+                        } else {
+                            showAlert('Access denied. Admin privileges required. Your role: ' + (result.user ? result.user.role : 'unknown'), 'error');
+                        }
+                    } else {
+                        showAlert(result.message || 'Invalid admin credentials', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error logging in:', error);
+                    showAlert('Error connecting to server', 'error');
+                } finally {
+                    // Reset loading state
+                    loginText.style.display = 'inline';
+                    loginSpinner.style.display = 'none';
+                }
+            });
+            
+            function showAlert(message, type) {
+                alertDiv.style.display = 'block';
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.textContent = message;
+                
+                if (type === 'success') {
+                    alertDiv.style.background = '#d4edda';
+                    alertDiv.style.color = '#155724';
+                    alertDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    alertDiv.style.background = '#f8d7da';
+                    alertDiv.style.color = '#721c24';
+                    alertDiv.style.border = '1px solid #f5c6cb';
+                }
+                
+                alertDiv.style.padding = '1rem';
+                alertDiv.style.borderRadius = '8px';
+                alertDiv.style.fontWeight = '500';
+            }
+            
+            // Input focus effects
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#667eea';
+                    this.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = '#e0e0e0';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Vegetables - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="logo">🥬 Fresh Vegetables</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">Cart<span class="cart-badge">0</span></a></li>
+                <li><a href="/dashboard" class="auth-link" style="display: none;">My Account</a></li>
+                <li><a href="/login" class="auth-link">Login</a></li>
+                <li><a href="/register" class="auth-link">Register</a></li>
+                <li><a href="/logout" class="auth-link" style="display: none;">Logout</a></li>
+                <li><span class="user-greeting" style="display: none;"></span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Fresh, Organic Vegetables</h1>
+                <p>Discover the finest selection of farm-fresh vegetables delivered straight to your doorstep. Eat healthy, live better!</p>
+                <div style="margin-top: 2rem;">
+                    <a href="/products" class="btn">Shop Now</a>
+                    <a href="#features" class="btn btn-secondary" style="margin-left: 1rem;">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Featured Products</h2>
+                <div id="featured-products" class="products-grid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/products" class="btn">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2>Why Choose Us?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌱</div>
+                        <h3 class="feature-title">100% Organic</h3>
+                        <p class="feature-description">All our vegetables are grown organically without harmful pesticides or chemicals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3 class="feature-title">Fast Delivery</h3>
+                        <p class="feature-description">Same-day delivery available. Get fresh vegetables delivered to your doorstep quickly.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💚</div>
+                        <h3 class="feature-title">Farm Fresh</h3>
+                        <p class="feature-description">Direct from local farms to ensure maximum freshness and quality.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 class="feature-title">Best Prices</h3>
+                        <p class="feature-description">Competitive prices with regular discounts and special offers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container" style="text-align: center;">
+                <h2>Stay Updated</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">Subscribe to our newsletter for the latest offers and fresh vegetable updates</p>
+                <div style="max-width: 400px; margin: 0 auto; display: flex; gap: 1rem;">
+                    <input type="email" placeholder="Enter your email" style="flex: 1; padding: 1rem; border: 1px solid #ddd; border-radius: 25px; font-size: 1rem;">
+                    <button class="btn" style="border-radius: 25px; padding: 1rem 2rem;">Subscribe</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Fresh Vegetables</h3>
+                    <p>Your trusted source for fresh, organic vegetables delivered with care.</p>
+                    <p>📧 info@freshvegetables.com</p>
+                    <p>📞 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/products">Products</a>
+                    <a href="/cart">Cart</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/help">Help Center</a>
+                    <a href="/returns">Returns</a>
+                    <a href="/shipping">Shipping Info</a>
+                    <a href="/track">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Fresh Vegetables. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

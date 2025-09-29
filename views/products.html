@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Vegetables - Products</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="logo">🥬 Fresh Vegetables</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">Cart<span class="cart-badge">0</span></a></li>
+                <li><a href="/login" class="auth-link">Login</a></li>
+                <li><a href="/register" class="auth-link">Register</a></li>
+                <li><a href="/logout" class="auth-link" style="display: none;">Logout</a></li>
+                <li><span class="user-greeting" style="display: none;"></span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h1 style="text-align: center; margin-bottom: 3rem; color: #333;">Our Fresh Products</h1>
+                
+                <!-- Filters Section -->
+                <div class="filters-section" style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 3rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
+                        <div class="form-group">
+                            <label for="search-input">Search Products</label>
+                            <input type="text" id="search-input" placeholder="Search vegetables..." style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category-filter">Category</label>
+                            <select id="category-filter" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="all">All Categories</option>
+                                <option value="fruits">Fruits</option>
+                                <option value="root-vegetables">Root Vegetables</option>
+                                <option value="leafy-greens">Leafy Greens</option>
+                                <option value="peppers">Peppers</option>
+                                <option value="cruciferous">Cruciferous</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sort-select">Sort By</label>
+                            <select id="sort-select" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="name">Name (A-Z)</option>
+                                <option value="price-low">Price (Low to High)</option>
+                                <option value="price-high">Price (High to Low)</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display: flex; align-items: end;">
+                            <button onclick="filterProducts()" class="btn" style="padding: 0.8rem 2rem; white-space: nowrap;">Apply Filters</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div id="products-container" class="products-grid">
+                    <!-- Products will be loaded dynamically -->
+                    <div class="product-card">
+                        <div class="product-image" style="display: flex; align-items: center; justify-content: center; font-size: 4rem; background: #f5f5f5; height: 250px;">
+                            ⏳
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Loading products...</h3>
+                            <p class="product-description">Please wait while we fetch our fresh vegetables</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Fresh Vegetables</h3>
+                    <p>Your trusted source for fresh, organic vegetables delivered with care.</p>
+                    <p>📧 info@freshvegetables.com</p>
+                    <p>📞 (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/products">Products</a>
+                    <a href="/cart">Cart</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="/help">Help Center</a>
+                    <a href="/returns">Returns</a>
+                    <a href="/shipping">Shipping Info</a>
+                    <a href="/track">Track Order</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Fresh Vegetables. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Test</title>
+</head>
+<body>
+    <h1>Admin Test Page</h1>
+    <button onclick="testAdmin()">Test Admin Access</button>
+    <button onclick="checkCurrentUser()">Check Current User</button>
+    <button onclick="loginAsAdmin()">Login as Admin</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAdmin() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const result = await response.text();
+                document.getElementById('result').innerHTML = `<h3>Admin Stats Result:</h3><pre>${result}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<h3>Error:</h3><p>${error}</p>`;
+            }
+        }
+
+        async function checkCurrentUser() {
+            try {
+                const response = await fetch('/api/user');
+                const result = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Current User:</h3><pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<h3>Error:</h3><p>${error}</p>`;
+            }
+        }
+
+        async function loginAsAdmin() {
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@freshvegetables.com',
+                        password: 'admin123'
+                    })
+                });
+                const result = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Login Result:</h3><pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<h3>Login Error:</h3><p>${error}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
